@@ -16,7 +16,7 @@ Self-hosting an agent means a VPS or a spare Mac, Docker, ports and firewall rul
 |---|---|
 | [OpenClaw](https://github.com/openclaw/openclaw) | The original open-source agent framework (MIT) and the largest community. The safe default. |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | By Nous Research, built around memory that lasts across sessions. Several bots can share one instance. |
-| Coding harness | Not a chat bot: a cloud dev box with Claude Code, Codex, OpenCode, Aider, pi and more installed, driven from a browser terminal or from its own Telegram bot. Code and logins survive a reset. |
+| Coding harness | Not a chat bot: a cloud dev box with eight coding agents (Claude Code, Codex, OpenCode, Aider, Pi, OpenClaude, DeepSeek Harness and Zero). Pick the agent and its model side by side, with prices, then drive it from a browser terminal, from Quick Chat or from its own Telegram bot. It can use Live Browser and test phones, and code and logins survive a reset. |
 
 All three run on the same plans and infrastructure. You choose at deploy time.
 
@@ -44,9 +44,9 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 - File manager: browse, upload, download and edit every file, including folders.
 - Live Browser: watch the agent browse in real time and take over for a login or a 2FA tap, then hand control back.
 - Live Desktop: a full Linux desktop with browser, terminal and files in a browser tab.
-- Connect your own computer so the agent can work on it, with your approval.
+- Connect up to five of your own computers, plus an Android phone, and the bot can work on them and copy files between them. It can also see the screen and use the mouse and keyboard, but only after you switch that on and confirm on the computer itself.
 - Host static and dynamic websites with automatic HTTPS and custom domains, and show yours off in the public websites gallery if you like.
-- Build Android APKs, iOS previews and Expo apps.
+- Build Android APKs, iOS previews and Expo apps. On paid plans the bot tries a new Android app on a test phone first and sends you screenshots.
 - Edit the bot's config and instructions in the browser, with one-click rollback and one-click version updates.
 - Large files come back as secure, time-limited download links.
 
@@ -55,20 +55,23 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 - 1,000+ app integrations (Gmail, GitHub, Google Drive, Calendar and Sheets, Slack, Notion, Outlook, Canva and more), connected by OAuth or just by asking the bot.
 - Thousands of community skills, security-vetted, installable on one bot or synced to all of them.
 - A catalog of 100+ open-source tools and connectors installable in a click: n8n, Ollama, ComfyUI, Playwright, Crawl4AI, SearXNG, yt-dlp, Mem0 and more.
-- Long-term memory tools, voice transcription and real-time web search, with your own search key (Tavily, and more on Hermes) if you prefer.
+- A Hermes plugin catalog: browse it, then install or remove plugins bot by bot.
+- Long-term memory tools, voice-note transcription (pick the model, or turn it off) and real-time web search, with your own search key (Tavily, and more on Hermes) if you prefer.
 - A catalog of Chinese apps (高德, 12306, 飞书, 企查查 and more) for Chinese-language users.
-- Trigger a bot from a webhook, and point desktop AI apps at your bot through an opt-in endpoint.
+- Use your bot inside ChatGPT or Claude as a custom connector, with its own tools, memory and files. You can also trigger it from a webhook.
 
 ### Bot teams
 
 - Give each bot one job. Bots hand tasks to each other and bring you one answer.
 - Dozens of ready-made crew bots to add in a click, or ask a bot to create a teammate.
+- Group chat in the dashboard: several bots in one conversation, each with a role and one lead, and you can drop files and images in.
 - A Telegram Team wizard puts several bots in one group, where they @mention each other.
-- OpenClaw personas, each with its own model, memory and skills.
+- Sub-bots on both runtimes, each with its own model, memory and skills, and optionally its own Telegram bot. Change a sub-bot's model or delete it from the chat list.
+- Bot access: choose which bots can read each other, pair by pair, and whether a pair shares keys.
 
 ### Dashboard
 
-- Quick Chat: every bot in one chat window, one click to switch. Name each bot, and get starter prompts right after deploy.
+- Quick Chat: every bot and coding agent in one chat window, one click to switch, with a messenger-style list on phones. Name each bot, and get starter prompts right after deploy.
 - Web chat with slash commands, file, image, PDF and spreadsheet uploads, live tool progress, and inline images and video.
 - Interactive views in Hermes chat: charts, drawings and small games, not just text.
 - Scheduled tasks in your own timezone.
@@ -79,7 +82,7 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 
 ### Images, video and voice
 
-- Image generation and editing with several providers, including your ChatGPT plan.
+- Image generation and editing with several providers, including your ChatGPT plan. Click an image in chat, outline one spot, type the change, and only that area is redrawn.
 - Video: narrated explainer videos in English or Chinese, plus AI video generation.
 - Music generation and text-to-speech.
 
@@ -88,7 +91,7 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 GPT, Claude, Gemini, Grok, DeepSeek, Kimi, GLM, MiniMax, Qwen and more, switchable at any time without redeploying, including mid-chat with `/model`. The picker also browses the full OpenRouter catalog. Three ways to pay for them:
 
 - Included AI credits on every paid plan, top-ups when you need more, and free models.
-- Bring your own key: OpenAI, Anthropic, Google, xAI, OpenRouter, DeepSeek, Moonshot, Groq, Ollama Cloud (Hermes) and others, or any OpenAI-compatible endpoint.
+- Bring your own key from 22 providers: OpenAI, Anthropic, Google, xAI, OpenRouter, OpenCode Zen and Go, Nous Portal, DeepSeek, Moonshot, Groq, Ollama Cloud, the free Agnes gateway and others, or any OpenAI-compatible endpoint.
 - Use an existing ChatGPT subscription instead of per-token API billing.
 
 The current list and per-token prices are on [openclawlaunch.com/models](https://openclawlaunch.com/models).
@@ -97,7 +100,7 @@ The current list and per-token prices are on [openclawlaunch.com/models](https:/
 
 | Plan | Price | Machine | AI credits |
 |---|---|---|---|
-| Free trial | $0 for 30 minutes, no card | Web chat and chat apps, free models | Free tokens |
+| Free trial | $0 for 30 minutes, no card | Web chat and chat apps, free models, up to 2 trial agents | Free tokens |
 | Lite | $3 first month, then $6/mo ($60/yr) | 1 vCPU, 2 GB RAM, 10 GB, 1 instance | $1/mo |
 | Pro | $20/mo ($200/yr) | 2 vCPU, 4 GB RAM, 40 GB, up to 3 instances | $10/mo |
 
@@ -105,22 +108,23 @@ OpenClaw and Hermes cost the same. Need more? Add extra bots, storage, CPU and R
 
 ## Developer API and CLI
 
-Every account gets a REST API (`/api/v1`), the `openclawlaunch` CLI and scoped API keys. Manage bots, channels, files, export and import, SSH and signed webhooks from code; create coding workspaces (optionally on an isolated gVisor kernel) and run an agent from a single prompt with its output streamed back.
+Every account gets a REST API (`/api/v1`), the `openclawlaunch` CLI and scoped API keys. Manage bots, sub-bots, channels, files, knowledge bases, export and import, SSH and signed webhooks from code, and read each bot's included-AI usage; create coding workspaces (optionally on an isolated gVisor kernel) and run an agent from a single prompt with its output streamed back.
 
 ## Build & Resell
 
 Sell agents under your own brand. [Build & Resell](https://openclawlaunch.com/resell) is prepaid by the hour and includes:
 
-- a ready-made storefront at `yourname.openclawlaunch.app`, with customer sign-in and password reset;
-- the same API, CLI and keys, scoped to your customers' bots;
-- customers who can bring their own model keys and connect their own chat apps;
-- moving a customer between Lite and Pro without rebuilding their bot, and a starter credit with your first key.
+- a ready-made storefront at `yourname.openclawlaunch.app`, launched from one guided screen (you can start without a model key), with customer sign-in and password reset;
+- the same API, CLI and keys, scoped to your customers' bots, including sub-bots;
+- customers who can bring their own model keys, connect their own chat apps and app integrations (Gmail, Calendar, Notion and more), and open Live Browser and logs;
+- skills and plugins you choose to offer your customers;
+- moving a customer between Lite and Pro, or to a bigger machine with extra disk, without rebuilding their bot, and a starter credit with your first key.
 
 ## Security
 
 - One isolated container per bot, with its own network and resource and disk limits.
 - API keys encrypted at rest (AES-256-GCM), TLS everywhere, and two-factor sign-in.
-- Your data is never used for training. Logins are handed off in the Live Browser, never typed into chat.
+- Your data is never used for training. Logins are handed off in the Live Browser, or through a one-time link into a Hermes bot's secure vault, never typed into chat.
 
 More on the [security page](https://openclawlaunch.com/security).
 
