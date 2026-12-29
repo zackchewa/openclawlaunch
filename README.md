@@ -32,9 +32,14 @@ All three run on the same plans and infrastructure. You choose at deploy time.
 | Feishu / Lark | ✓ | ✓ |
 | Slack | — | ✓ |
 | OpenClaw app for iPhone and Android | ✓ | — |
-| Hermes Desktop | — | ✓ |
+| Hermes Desktop and Hermes Mobile apps | — | ✓ |
+| Chat widget on your own website | ✓ | ✓ |
 
 You can ask the bot itself to connect a chat app or show its pairing QR code. You also choose who may talk to it: on WhatsApp only you, an allowlist or anyone, and in Telegram groups it can stay quiet until someone @mentions it.
+
+The website chat widget is set up in the dashboard: choose which sites may use it, its title, greeting and colour, and a daily cap on visitor messages. Visitors chat apart from your own conversations, and the bot answers them with its tools turned off.
+
+On WhatsApp, a Hermes bot can link with a phone-number code instead of a QR code. On your personal number it never replies to what you type to your contacts yourself. It can also listen to up to 20 WhatsApp groups without ever posting there, saving the messages, photos and documents (PDF, Word, Excel and more) so it can answer questions about them later.
 
 ## Features
 
@@ -42,12 +47,13 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 
 - Full terminal with root inside the bot's own container, plus SSH and Tailscale access.
 - File manager: browse, upload, download and edit every file, including folders.
-- Live Browser: watch the agent browse in real time and take over for a login or a 2FA tap, then hand control back.
+- Live Browser: watch the agent browse in real time and take over for a login or a 2FA tap, then hand control back. A phone mode types like a mobile browser.
+- Browser IP: send the bot's browser through your own proxy, then test it to see the IP address and location sites will see.
 - Live Desktop: a full Linux desktop with browser, terminal and files in a browser tab.
-- Connect up to five of your own computers, plus an Android phone, and the bot can work on them and copy files between them. It can also see the screen and use the mouse and keyboard, but only after you switch that on and confirm on the computer itself.
+- Connect up to five of your own computers, plus an Android phone, and the bot can work on them and copy files between them. It can also see the screen and use the mouse and keyboard, and tap, swipe and type on an Android phone plugged into one of those computers, but only after you switch that on and confirm on the computer itself.
 - Host static and dynamic websites with automatic HTTPS and custom domains, and show yours off in the public websites gallery if you like.
 - Build Android APKs, iOS previews and Expo apps. On paid plans the bot tries a new Android app on a test phone first and sends you screenshots.
-- Edit the bot's config and instructions in the browser, with one-click rollback and one-click version updates.
+- Edit the bot's config and instructions in the browser, with one-click rollback and one-click version updates. When a new Hermes version is out, an Upgrade button on the card requests it, and it is done within 24 hours with nothing lost.
 - Large files come back as secure, time-limited download links.
 
 ### Apps, tools and skills
@@ -64,7 +70,7 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 
 - Give each bot one job. Bots hand tasks to each other and bring you one answer.
 - Dozens of ready-made crew bots to add in a click, or ask a bot to create a teammate.
-- Group chat in the dashboard: several bots in one conversation, each with a role and one lead, and you can drop files and images in.
+- Group chat in the dashboard: as many bots as you like in one conversation, each with a role and one lead. They see what the others said, hand work to each other and report back, and you can drop files and images in.
 - A Telegram Team wizard puts several bots in one group, where they @mention each other.
 - Sub-bots on both runtimes, each with its own model, memory and skills, and optionally its own Telegram bot. Change a sub-bot's model or delete it from the chat list.
 - Bot access: choose which bots can read each other, pair by pair, and whether a pair shares keys.
@@ -72,9 +78,9 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 ### Dashboard
 
 - Quick Chat: every bot and coding agent in one chat window, one click to switch, with a messenger-style list on phones. Name each bot, and get starter prompts right after deploy.
-- Web chat with slash commands, file, image, PDF and spreadsheet uploads, live tool progress, and inline images and video.
-- Interactive views in Hermes chat: charts, drawings and small games, not just text.
-- Scheduled tasks in your own timezone.
+- Web chat with slash commands, file, image, PDF and spreadsheet uploads, live tool progress, and inline images and video. Keep several conversations with one bot, and right-click a message to copy it, reply to it or edit and resend it. When a bot stops mid-task to ask for a key or a choice, you answer right in the chat.
+- Interactive views in Hermes chat: charts, drawings and small games, not just text. Ask for changes right below a view and switch between its versions, copy its code, or share it as a read-only link that expires when you choose.
+- Scheduled tasks in your own timezone: tell the bot in chat what to do and when, and see the result of every run in History, including jobs the bot scheduled for itself.
 - Ask OpenClaw, the built-in setup and repair assistant, from the bot card or with `/openclaw` in Telegram. Hermes bots open their native Hermes dashboard from the card with no second password.
 - Real-time logs and health monitoring; sleeping bots wake up automatically.
 - Automatic daily backups, plus one-click export and import of the whole bot.
@@ -91,10 +97,10 @@ You can ask the bot itself to connect a chat app or show its pairing QR code. Yo
 GPT, Claude, Gemini, Grok, DeepSeek, Kimi, GLM, MiniMax, Qwen and more, switchable at any time without redeploying, including mid-chat with `/model`. The picker also browses the full OpenRouter catalog. Three ways to pay for them:
 
 - Included AI credits on every paid plan, top-ups when you need more, and free models.
-- Bring your own key from 22 providers: OpenAI, Anthropic, Google, xAI, OpenRouter, OpenCode Zen and Go, Nous Portal, DeepSeek, Moonshot, Groq, Ollama Cloud, the free Agnes gateway and others, or any OpenAI-compatible endpoint.
+- Bring your own key from more than 20 providers: OpenAI, Anthropic, Google, xAI, Meta AI, OpenRouter, OpenCode Zen and Go, Nous Portal, DeepSeek, Moonshot, Groq, Ollama Cloud, the free Agnes gateway and others, or any OpenAI-compatible endpoint. Already run Hermes somewhere else? A Hermes bot can use it as its model.
 - Use an existing ChatGPT subscription instead of per-token API billing.
 
-The current list and per-token prices are on [openclawlaunch.com/models](https://openclawlaunch.com/models).
+The dashboard shows how much included AI each model has used, with its live per-token rate. The current list and prices are on [openclawlaunch.com/models](https://openclawlaunch.com/models).
 
 ## Pricing
 
@@ -117,7 +123,9 @@ Sell agents under your own brand. [Build & Resell](https://openclawlaunch.com/re
 - a ready-made storefront at `yourname.openclawlaunch.app`, launched from one guided screen (you can start without a model key), with customer sign-in and password reset;
 - the same API, CLI and keys, scoped to your customers' bots, including sub-bots;
 - customers who can bring their own model keys, connect their own chat apps and app integrations (Gmail, Calendar, Notion and more), and open Live Browser and logs;
-- skills and plugins you choose to offer your customers;
+- skills and plugins you choose to offer your customers, and the website chat widget on their bots;
+- bot permissions: decide what resold bots may do on their own (allow, ask first or block, down to each connected tool) and approve requests from your storefront;
+- Hermes bots that customers can sign in to their own ChatGPT plan;
 - moving a customer between Lite and Pro, or to a bigger machine with extra disk, without rebuilding their bot, and a starter credit with your first key.
 
 ## Security
